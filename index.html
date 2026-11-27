@@ -100,14 +100,92 @@ h1{font-weight:800;font-size:clamp(52px,6.5vw,88px);line-height:1.02;letter-spac
 .lang-switch button.active{background:var(--forest);color:#fff}
 @media(max-width:850px){.lang-switch{margin-left:auto}.topbar{gap:10px}.nav{gap:8px}}
 
+
+/* Organic chemistry visual identity */
+:root{--atom-carbon:#285f4b;--atom-oxygen:#c96b4b;--atom-nitrogen:#4d80b6;--atom-hydrogen:#f7f5ec;--bond:#47745b}
+body{background-color:#f5f3e9;background-image:radial-gradient(rgba(40,95,75,.11) .8px,transparent .8px);background-size:24px 24px}
+.shell{position:relative}
+.topbar{backdrop-filter:blur(12px)}
+.brand-mark{position:relative;display:flex;align-items:center;justify-content:center;clip-path:polygon(25% 5%,75% 5%,100% 50%,75% 95%,25% 95%,0 50%);border-radius:0;background:linear-gradient(145deg,#1c7353,#103d31);font-family:'Manrope',sans-serif;font-weight:800}
+.brand-mark span{font-size:21px}.brand-mark i{font:700 8px 'DM Mono';position:absolute;right:8px;bottom:8px;color:#dce9d8}
+.hero{padding-top:78px;padding-bottom:54px}
+.hero .eyebrow{font-weight:700}
+.hero h1{max-width:720px}
+.hero h1 em{font-style:normal;position:relative;color:#187653}
+.hero h1 em:after{content:'';display:block;width:78%;height:5px;border-radius:8px;background:linear-gradient(90deg,#80ae8c,transparent);margin-top:9px}
+.chemistry-hero{background:linear-gradient(140deg,#e3eddf 0%,#f4eddd 54%,#d6e7df 100%);border:1px solid rgba(40,95,75,.14);min-height:400px}
+.chemistry-hero:before,.chemistry-hero:after{content:'';position:absolute;border:1px solid rgba(40,95,75,.16);border-radius:50%;width:390px;height:390px;left:50%;top:50%;transform:translate(-50%,-50%)}
+.chemistry-hero:after{width:510px;height:510px;border-style:dashed;opacity:.65}
+.hero-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(40,95,75,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(40,95,75,.045) 1px,transparent 1px);background-size:28px 28px;mask-image:linear-gradient(90deg,transparent,#000 25%,#000 75%,transparent)}
+.molecule-stage{position:absolute;inset:0;display:grid;place-items:center;z-index:2}
+.molecule-stage svg{width:100%;height:100%;max-height:390px;overflow:visible}
+.molecule-chip{position:absolute;z-index:3;display:flex;align-items:center;gap:8px;padding:9px 12px;border:1px solid rgba(40,95,75,.14);border-radius:12px;background:rgba(250,249,241,.88);box-shadow:0 8px 24px rgba(27,72,52,.09);backdrop-filter:blur(8px);color:var(--forest)}
+.molecule-chip b{font:700 14px 'DM Mono';color:#245d45}
+.molecule-chip small{font:9px 'DM Mono';letter-spacing:.1em;color:#718078}
+.chip-dot{width:9px;height:9px;border-radius:50%;background:#c96b4b}.chip-dot.nitrogen{background:#4d80b6}
+.chip-one{top:21%;left:5%}.chip-two{right:5%;bottom:25%}.chip-three{top:17%;right:7%;display:grid;gap:2px}
+.art-index,.art-label{z-index:4}
+.card{position:relative;overflow:hidden;border-color:rgba(40,95,75,.13);background:rgba(255,255,255,.76)}
+.card:before{content:'';position:absolute;left:0;top:0;bottom:0;width:3px;background:linear-gradient(#4b9772,#c5a16d);opacity:.55}
+.card-icon{background:linear-gradient(145deg,#e2eee1,#f2ead8);border:1px solid rgba(40,95,75,.1);color:#245d45}
+.card h3{letter-spacing:-.025em}
+.card:hover{border-color:rgba(40,95,75,.35)}
+.difficulty-card{background:rgba(255,255,255,.76);border-color:rgba(40,95,75,.14)}
+.feature{background:radial-gradient(circle at 80% 15%,rgba(120,174,137,.22),transparent 35%),#123f32}
+.reaction{position:relative;overflow:hidden}
+.reaction:before{content:'REACTION';display:block;font:10px 'DM Mono';letter-spacing:.2em;color:#9fc5a8;margin-bottom:14px}
+.reaction .formula{letter-spacing:.04em}
+.section-kicker:before{content:'⌬';font-size:17px;margin-right:8px;color:#b17c48}
+.modal-panel{border:1px solid rgba(40,95,75,.18)}
+.topic-visual,.subtopic-art{border:1px solid rgba(40,95,75,.13)}
+@media(max-width:560px){
+ .hero{padding-top:45px}
+ .chemistry-hero{min-height:300px}
+ .molecule-chip{padding:7px 9px;gap:5px}
+ .molecule-chip small{font-size:8px}
+ .chip-one{left:3%;top:18%}.chip-two{right:2%;bottom:19%}.chip-three{right:3%;top:10%}
+ .molecule-stage svg{width:115%;max-width:none}
+}
+
 </style>
 </head>
 <body>
 <div class="shell">
-<header class="topbar"><a class="brand" href="#"><div class="brand-mark">✳</div><div><div class="brand-name">THE BOOK OF CHEM</div><span class="brand-sub">A VISUAL KNOWLEDGE LIBRARY</span></div></a><nav class="nav"><a href="#library">Biblioteca</a><a href="#difficulty-guide">Dificultad</a><a href="#method">Metodología</a><a class="nav-cta" href="#library" data-i18n="navExplore">Explorar temas ↗</a></nav><div class="lang-switch" role="group" aria-label="Language"><button type="button" data-lang="es" class="active" aria-pressed="true">ES</button><button type="button" data-lang="en" aria-pressed="false">EN</button></div></header>
+<header class="topbar"><a class="brand" href="#"><div class="brand-mark"><span>C</span><i>6</i></div><div><div class="brand-name">THE BOOK OF CHEM</div><span class="brand-sub">A VISUAL KNOWLEDGE LIBRARY</span></div></a><nav class="nav"><a href="#library">Biblioteca</a><a href="#difficulty-guide">Dificultad</a><a href="#method">Metodología</a><a class="nav-cta" href="#library" data-i18n="navExplore">Explorar temas ↗</a></nav><div class="lang-switch" role="group" aria-label="Language"><button type="button" data-lang="es" class="active" aria-pressed="true">ES</button><button type="button" data-lang="en" aria-pressed="false">EN</button></div></header>
 <main>
 <section class="hero"><div><div class="eyebrow">Biblioteca digital · Volumen 01</div><h1>Biblioteca de<br><em>química orgánica.</em></h1><p class="hero-copy">Un espacio de estudio para aprender química orgánica desde sus fundamentos hasta los mecanismos y la síntesis molecular. Explora conceptos, estructuras, reacciones y ejercicios organizados en una ruta de aprendizaje progresiva.</p><div class="hero-actions"><a class="btn btn-primary" href="#library" style="text-decoration:none">Explorar biblioteca ↗</a><a class="btn btn-ghost" href="#method" style="text-decoration:none">Cómo aprender</a></div></div>
-<div class="hero-art"><div class="art-index">FIG. 001 / MOLECULAR STUDY</div><div class="orb"></div><div class="molecule"><svg viewBox="0 0 600 400" fill="none" xmlns="http://www.w3.org/2000/svg"><g stroke="#176b50" stroke-width="2" opacity=".65"><path d="M145 120L220 80L295 120L370 80L445 120L445 205L370 245L295 205L220 245L145 205Z"/><path d="M220 80V245M295 120V205M370 80V245M145 120L220 160L295 120L370 160L445 120"/></g><g fill="#f6f3e9" stroke="#176b50" stroke-width="2"><circle cx="145" cy="120" r="7"/><circle cx="220" cy="80" r="7"/><circle cx="295" cy="120" r="7"/><circle cx="370" cy="80" r="7"/><circle cx="445" cy="120" r="7"/><circle cx="445" cy="205" r="7"/><circle cx="370" cy="245" r="7"/><circle cx="295" cy="205" r="7"/><circle cx="220" cy="245" r="7"/><circle cx="145" cy="205" r="7"/></g><g fill="#176b50" opacity=".5"><circle cx="105" cy="270" r="3"/><circle cx="490" cy="65" r="3"/><circle cx="490" cy="290" r="3"/></g></svg></div><div class="art-label">STRUCTURE / FORM / TRANSFORMATION</div></div></section>
+<div class="hero-art chemistry-hero">
+ <div class="art-index">FIG. 001 / ORGANIC CHEMISTRY</div>
+ <div class="hero-grid"></div>
+ <div class="molecule-stage">
+  <svg viewBox="0 0 620 390" role="img" aria-label="Representación molecular de un anillo aromático y grupos funcionales" xmlns="http://www.w3.org/2000/svg">
+   <defs><filter id="atomShadow"><feDropShadow dx="0" dy="4" stdDeviation="4" flood-color="#123f32" flood-opacity=".16"/></filter></defs>
+   <g fill="none" stroke="#285f4b" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M235 92 L315 138 L315 230 L235 276 L155 230 L155 138 Z"/>
+    <path d="M245 108 L298 139 M299 222 L245 260 M171 220 L171 148" stroke="#82a98d" stroke-width="3"/>
+    <path d="M315 138 L390 95 L465 138 M315 230 L390 273 L470 230" />
+    <path d="M465 138 L515 110 M465 148 L520 120" stroke="#b17c48" stroke-width="3"/>
+    <path d="M470 230 L520 260 L560 237" />
+   </g>
+   <g filter="url(#atomShadow)" font-family="Manrope, sans-serif" font-weight="800" text-anchor="middle">
+    <circle cx="235" cy="92" r="19" fill="#f8f5e9" stroke="#285f4b" stroke-width="2"/><text x="235" y="99" fill="#285f4b" font-size="17">C</text>
+    <circle cx="315" cy="138" r="19" fill="#f8f5e9" stroke="#285f4b" stroke-width="2"/><text x="315" y="145" fill="#285f4b" font-size="17">C</text>
+    <circle cx="315" cy="230" r="19" fill="#f8f5e9" stroke="#285f4b" stroke-width="2"/><text x="315" y="237" fill="#285f4b" font-size="17">C</text>
+    <circle cx="235" cy="276" r="19" fill="#f8f5e9" stroke="#285f4b" stroke-width="2"/><text x="235" y="283" fill="#285f4b" font-size="17">C</text>
+    <circle cx="155" cy="230" r="19" fill="#f8f5e9" stroke="#285f4b" stroke-width="2"/><text x="155" y="237" fill="#285f4b" font-size="17">C</text>
+    <circle cx="155" cy="138" r="19" fill="#f8f5e9" stroke="#285f4b" stroke-width="2"/><text x="155" y="145" fill="#285f4b" font-size="17">C</text>
+    <circle cx="465" cy="138" r="22" fill="#e9f0e5" stroke="#4d9273" stroke-width="2"/><text x="465" y="145" fill="#28785c" font-size="16">O</text>
+    <circle cx="560" cy="237" r="22" fill="#e7eef6" stroke="#5c88b5" stroke-width="2"/><text x="560" y="244" fill="#3974a7" font-size="16">N</text>
+   </g>
+   <g font-family="DM Mono, monospace" fill="#587866" font-size="12" letter-spacing="1.5"><text x="75" y="52">AROMATICITY</text><text x="405" y="55">FUNCTIONAL GROUPS</text><text x="74" y="340">COVALENT BONDS</text></g>
+   <g fill="#b17c48"><circle cx="515" cy="110" r="5"/><circle cx="520" cy="260" r="5"/></g>
+  </svg>
+ </div>
+ <div class="molecule-chip chip-one"><span class="chip-dot oxygen"></span><b>–OH</b><small>HYDROXYL</small></div>
+ <div class="molecule-chip chip-two"><span class="chip-dot nitrogen"></span><b>–NH₂</b><small>AMINO</small></div>
+ <div class="molecule-chip chip-three"><b>C₆H₆</b><small>BENZENE</small></div>
+ <div class="art-label">ATOMS / BONDS / REACTIVITY</div>
+</div></section>
 <div class="stats"><div class="stat"><strong>15</strong><span>Grandes categorías</span></div><div class="stat"><strong>70+</strong><span>Temas esenciales</span></div><div class="stat"><strong>01—05</strong><span>Niveles de dificultad</span></div></div>
 <section class="difficulty-guide" id="difficulty-guide"><div class="section-kicker">Learning path · 01—05</div><h2 class="section-title">Entiende los niveles de dificultad</h2><p class="difficulty-intro">Los niveles indican la profundidad conceptual y las habilidades que necesitas combinar. No miden tu capacidad: son una guía para avanzar paso a paso.</p><div class="difficulty-grid">
 <article class="difficulty-card"><span class="difficulty-weights" data-weight="1" aria-label="Dificultad: 1 pesa de 5"></span><b>Nivel 1 · Fundamentos</b><p>Reconocer átomos, enlaces, fórmulas, estructuras sencillas y vocabulario químico.</p><small>Ideal para comenzar · Sin conocimientos previos avanzados.</small></article>
