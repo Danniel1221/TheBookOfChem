@@ -361,10 +361,10 @@ const subtopicNotes={
 };
 function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
 
-function moldrawSlug(value){return value.normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');}
+function moldrawSlug(value){return value.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');}
 function moldrawAsset(t,sub){return '/assets/moldraw/'+moldrawSlug(t.title)+'/'+moldrawSlug(sub)+'.svg';}
 function moldrawCategoryAsset(t){return '/assets/moldraw/categories/'+moldrawSlug(t.title)+'.svg';}
-function moldrawFigure(t,sub,fallback){return '<div class="moldraw-figure"><img src="'+moldrawAsset(t,sub)+'" alt="Estructura química de '+esc(sub)+' dibujada en MolDraw" loading="lazy" onload="this.classList.add(\\'is-loaded\\')" onerror="this.remove()"><div class="moldraw-fallback">'+fallback+'</div><span class="moldraw-credit">CREADO CON MOLDRAW · '+esc(sub).toUpperCase()+'</span></div>';}
+function moldrawFigure(t,sub,fallback){return '<div class="moldraw-figure"><img src="'+moldrawAsset(t,sub)+'" alt="Estructura química de '+esc(sub)+' dibujada en MolDraw" loading="lazy" onload="this.classList.add(\'is-loaded\')" onerror="this.remove()"><div class="moldraw-fallback">'+fallback+'</div><span class="moldraw-credit">CREADO CON MOLDRAW · '+esc(sub).toUpperCase()+'</span></div>';}
 
 function diagramFor(t,sub){
  const label=esc(sub);
