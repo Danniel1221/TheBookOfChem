@@ -438,6 +438,7 @@ function renderSubtopic(t,sub,index){
  '<section class="lesson-panel lesson-wide"><h4>08 · Práctica de aplicación</h4><ol><li>Define '+esc(sub.toLowerCase())+' en una o dos frases.</li><li>Señala en un ejemplo qué parte de la estructura permite reconocerlo.</li><li>Explica qué cambiaría si se modifica un átomo, enlace o grupo funcional relevante.</li></ol><p><strong>Autoevaluación:</strong> ¿puedes explicar cada respuesta sin repetir literalmente la ficha?</p></section>'+
  '</div><div class="lesson-quiz" data-quiz><h4>09 · Comprueba tu comprensión</h4><p>'+esc(question)+'</p><button data-answer="wrong">Memorizar el nombre sin observar la estructura.</button><button data-answer="correct">Identificar primero la estructura, los enlaces y las especies implicadas.</button><button data-answer="wrong">Suponer el producto sin revisar las condiciones.</button><div class="lesson-feedback" aria-live="polite"></div></div>'+
  '<p style="font-size:10px;color:#8a968e;margin-top:18px">Lección de estudio en desarrollo editorial. El esquema es conceptual; las estructuras químicas definitivas, mecanismos y condiciones experimentales deben verificarse con bibliografía y revisarse en ChemDraw antes de publicarse como referencia.</p>';
+ appendPracticeEntry(t,sub,index);
 }
 
 
@@ -476,7 +477,6 @@ function updatePracticeProgress(t,sub){
  const key=practiceStorageKey(t,sub);let state={done:[]};try{state=JSON.parse(localStorage.getItem(key))||state;}catch(e){}const count=Array.isArray(state.done)?state.done.length:0;
  const countEl=document.getElementById('practice-count'),scoreEl=document.getElementById('practice-score'),fill=document.getElementById('practice-progress-fill'),finish=document.getElementById('practice-finish');
  if(countEl)countEl.textContent=count+' / 10 completados';if(scoreEl)scoreEl.textContent=count+' aciertos';if(fill)fill.style.width=(count*10)+'%';if(finish)finish.hidden=count!==10;
- appendPracticeEntry(t,sub,index);
 }
 
 
