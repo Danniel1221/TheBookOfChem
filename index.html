@@ -209,6 +209,62 @@ body{background-color:#f5f3e9;background-image:radial-gradient(rgba(40,95,75,.11
 .pubchem-figure figcaption{max-width:100%}
 @media(prefers-reduced-transparency:reduce){.pubchem-figure img,.card-molecule-thumb,.hero-pubchem-image,.material-card img{mix-blend-mode:normal}}
 
+
+/* Molecule cards: high legibility, clean white canvas, botanical palette */
+.pubchem-figure{
+  width:100%; margin:18px 0; padding:20px 22px;
+  border:1px solid rgba(23,82,59,.18); border-radius:20px;
+  background:linear-gradient(145deg,#fff 0%,#fff 76%,#f7f8f2 100%);
+  box-shadow:0 10px 28px rgba(24,58,43,.075),inset 0 0 0 4px rgba(220,233,216,.24);
+  gap:12px;
+}
+.pubchem-figure img{
+  width:min(100%,520px); height:320px; min-height:260px;
+  object-fit:contain; object-position:center; padding:8px;
+  background:#fff; border-radius:12px;
+  filter:contrast(1.18) saturate(1.04);
+}
+.pubchem-figure figcaption{
+  width:100%; max-width:680px; padding-top:10px;
+  border-top:1px solid rgba(23,82,59,.12);
+  color:#42594c; font:13px/1.65 'Atkinson Hyperlegible',sans-serif;
+}
+.pubchem-figure figcaption strong{color:#173f30;font-size:15px}
+.pubchem-figure figcaption a{
+  color:#176b50; font-weight:700; text-decoration:underline;
+  text-decoration-color:rgba(23,107,80,.28); text-underline-offset:3px;
+}
+.pubchem-gallery{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.pubchem-gallery .pubchem-figure{padding:16px;min-width:0}
+.pubchem-gallery .pubchem-figure img{width:100%;height:260px;min-height:220px}
+.category-pubchem-preview{width:min(100%,660px);max-width:660px;margin:18px auto}
+.category-pubchem-preview .pubchem-figure{padding:24px}
+.category-pubchem-preview .pubchem-figure img{width:100%;max-width:580px;height:360px;min-height:300px}
+.card-molecule-thumb{width:86px;height:78px;object-fit:contain;background:#fff;border:1px solid rgba(23,82,59,.14);border-radius:12px;padding:5px;filter:contrast(1.12)}
+.hero-pubchem-image{width:min(78%,420px);height:330px;object-fit:contain;padding:16px;background:#fff;border:1px solid rgba(23,82,59,.16);border-radius:22px;box-shadow:0 12px 32px rgba(24,58,43,.09)}
+.material-card{background:rgba(255,255,255,.88);border-color:rgba(23,82,59,.14)}
+.material-card img{width:170px;height:170px;object-fit:contain;padding:8px;background:#fff;border:1px solid rgba(23,82,59,.12);border-radius:16px}
+.pubchem-figure.image-unavailable{background:#fff}
+@media(max-width:760px){
+  .pubchem-figure{padding:15px;border-radius:16px}
+  .pubchem-figure img{height:260px;min-height:220px}
+  .category-pubchem-preview .pubchem-figure img{height:290px;min-height:250px}
+  .pubchem-gallery{grid-template-columns:1fr}
+  .pubchem-gallery .pubchem-figure img{height:245px;min-height:210px}
+  .card-molecule-thumb{width:74px;height:68px}
+  .hero-pubchem-image{width:min(88%,360px);height:270px}
+}
+@media(max-width:480px){
+  .pubchem-figure{padding:12px;margin:12px 0}
+  .pubchem-figure img{height:220px;min-height:190px}
+  .category-pubchem-preview .pubchem-figure img{height:250px;min-height:220px}
+  .pubchem-figure figcaption{font-size:12px}
+  .material-card{grid-template-columns:92px 1fr;gap:12px;padding:13px}
+  .material-card img{width:92px;height:112px}
+}
+@media(prefers-reduced-transparency:reduce){
+  .pubchem-figure,.material-card{background:#fff}
+}
 </style>
 </head>
 <body>
