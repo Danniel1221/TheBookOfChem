@@ -180,7 +180,7 @@ body{background-color:#f5f3e9;background-image:radial-gradient(rgba(40,95,75,.11
 .pubchem-gallery .pubchem-figure img{height:165px}
 .category-pubchem-preview{max-width:460px;margin:12px auto}
 .category-pubchem-preview .pubchem-figure img{height:230px}
-.card-molecule-thumb{width:64px;height:58px;object-fit:contain;border-radius:10px;background:#fff;padding:3px;border:1px solid var(--line)}
+.card-molecule-thumb{width:64px;height:58px;object-fit:contain;border-radius:10px;background:#fff;padding:3px;border:1px solid var(--line)}.card-molecule-thumb.image-unavailable{display:none}
 .hero-pubchem-image{width:min(64%,340px);height:280px;object-fit:contain;padding:18px;background:rgba(255,255,255,.92);border:1px solid rgba(40,95,75,.15);border-radius:24px;box-shadow:0 18px 48px rgba(27,72,52,.12)}
 .hero-pubchem-caption{font:10px 'DM Mono';letter-spacing:.12em;color:#597563;margin-top:10px;text-align:center}
 .materials-section{padding:8px 0 78px}
@@ -400,11 +400,6 @@ function pubchemRecordUrl(name){return 'https://pubchem.ncbi.nlm.nih.gov/#query=
 function pubchemCompoundFor(t,sub){return pubchemSubtopicCompounds[sub]||pubchemCategoryCompounds[t.title]||'benzene';}
 function pubchemFigure(t,sub){const name=pubchemCompoundFor(t,sub);return '<figure class="pubchem-figure"><img src="'+pubchemImageUrl(name)+'" alt="Estructura molecular de '+esc(name)+'; imagen de PubChem" loading="lazy" onerror="this.closest(\'figure\').classList.add(\'image-unavailable\')"><figcaption>Compuesto representativo: <strong>'+esc(name)+'</strong> · <a href="'+pubchemRecordUrl(name)+'" target="_blank" rel="noopener">Registro en PubChem ↗</a></figcaption><span class="pubchem-fallback">Imagen no disponible; consulta el registro de PubChem.</span></figure>';}
 function pubchemGallery(names){return '<div class="pubchem-gallery">'+names.map(name=>'<figure class="pubchem-figure"><img src="'+pubchemImageUrl(name,'300x300')+'" alt="Estructura molecular de '+esc(name)+'; imagen de PubChem" loading="lazy" onerror="this.closest(\'figure\').classList.add(\'image-unavailable\')"><figcaption><strong>'+esc(name)+'</strong> · <a href="'+pubchemRecordUrl(name)+'" target="_blank" rel="noopener">PubChem ↗</a></figcaption><span class="pubchem-fallback">Imagen no disponible; abre el registro.</span></figure>').join('')+'</div>';}
-
-function moldrawSlug(value){return value.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');}
-function moldrawAsset(t,sub){return '/assets/moldraw/'+moldrawSlug(t.title)+'/'+moldrawSlug(sub)+'.svg';}
-function moldrawCategoryAsset(t){return '/assets/moldraw/categories/'+moldrawSlug(t.title)+'.svg';}
-function moldrawFigure(t,sub,fallback){return '<div class="moldraw-figure"><img src="'+moldrawAsset(t,sub)+'" alt="Estructura química de '+esc(sub)+' dibujada en MolDraw" loading="lazy" onload="this.classList.add(\'is-loaded\')" onerror="this.remove()"><div class="moldraw-fallback">'+fallback+'</div><span class="moldraw-credit">CREADO CON MOLDRAW · '+esc(sub).toUpperCase()+'</span></div>';}
 
 function diagramFor(t,sub){return pubchemFigure(t,sub);}
 function renderTopic(t){
