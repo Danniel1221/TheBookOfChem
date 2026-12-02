@@ -424,7 +424,7 @@ function applyStaticLanguage(){
  ['.brand-sub','A VISUAL KNOWLEDGE LIBRARY','BIBLIOTECA VISUAL DE CONOCIMIENTO'],
  ['.nav a[href="#library"]:not(.nav-cta)','Biblioteca','Library'],
  ['.nav a[href="#difficulty-guide"]','Dificultad','Difficulty'],
- ['.nav a[href="#method"]','Metodología','Methodology'],
+ ['.nav a[href="#method"]','Metodología','Methodology'],['.nav a[href="#atlas"]','Atlas','Atlas'],['.nav a[href="#microclasses"]','Microclases','Micro-lessons'],['.nav a[href="#workshop"]','Taller','Workshop'],['.atlas-title','Atlas de moléculas','Molecule atlas'],['.micro-title','Microclases por subcategoría','Micro-lessons by subtopic'],['.workshop-title','Taller de estructuras','Structure workshop'],
  ['.eyebrow','Biblioteca digital · Volumen 01','Digital library · Volume 01'],
  ['.hero h1','Biblioteca de<br><em>química orgánica.</em>','Library of<br><em>organic chemistry.</em>'],
  ['.hero-copy','Un espacio de estudio para aprender química orgánica desde sus fundamentos hasta los mecanismos y la síntesis molecular. Explora conceptos, estructuras, reacciones y ejercicios organizados en una ruta de aprendizaje progresiva.','A study space for learning organic chemistry, from its foundations to mechanisms and molecular synthesis. Explore concepts, structures, reactions and exercises organized into a progressive learning path.'],
@@ -453,7 +453,79 @@ function applyStaticLanguage(){
  const tip=document.querySelectorAll('.difficulty-tip');if(tip.length&&currentLanguage==='en'){tip[0].innerHTML='<strong>Prerequisites by level:</strong> Level 1: symbols, periodic table, valence, covalent bonds and octet rule. Level 2: Level 1 mastery and structural reading. Level 3: structure, nomenclature, geometry and polarity. Level 4: Levels 1–3, Lewis structures, resonance and acid–base chemistry. Level 5: integrated mastery of structure, stereochemistry and mechanisms.';tip[1].innerHTML='<strong>Recommended path:</strong> Start at Level 1. Practice until you can explain the concept without notes, then move on when you can solve new exercises. Return to any level whenever needed.';}else if(tip.length){tip[0].innerHTML='<strong>Prerrequisitos por nivel:</strong> Nivel 1: símbolos, tabla periódica, valencia, enlace covalente y octeto. Nivel 2: dominar el nivel 1 y leer estructuras. Nivel 3: estructura, nomenclatura, geometría y polaridad. Nivel 4: niveles 1–3, Lewis, resonancia y ácido–base. Nivel 5: dominio integrado de estructura, estereoquímica y mecanismos.';tip[1].innerHTML='<strong>Ruta recomendada:</strong> comienza por nivel 1, practica hasta explicar el concepto sin consultar la ficha y avanza cuando puedas resolver ejercicios nuevos. Puedes volver a cualquier nivel cuando lo necesites.';}
  const close=document.getElementById('close');if(close)close.setAttribute('aria-label',currentLanguage==='en'?'Close':'Cerrar');
 }
-document.querySelectorAll('[data-lang]').forEach(b=>b.addEventListener('click',()=>{currentLanguage=b.dataset.lang;applyStaticLanguage();render();if(activeTopic){const t=topics.find(x=>x.title===activeTopic.title);renderTopic(t);}}));
+document.querySelectorAll('[data-lang]').forEach(b=>b.addEventListener('click',()=>{currentLanguage=b.dataset.lang;
+// Atlas, microclases y taller molecular
+function renderAtlas(){
+ const category=document.getElementById('atlasCategory'),grid=document.getElementById('atlasGrid'),searchBox=document.getElementById('atlasSearch');
+ if(!category||!grid)return;
+ if(!category.dataset.ready){category.innerHTML+=[...topics].map(t=>'<option value="'+esc(t.title)+'">'+esc(t.title)+'</option>').join('');category.dataset.ready='1';}
+ const query=(searchBox.value||'').trim().toLowerCase(),filter=category.value;
+ const items=topics.flatMap(t=>t.subs.map(sub=>({t,sub,name:pubchemCompoundFor(t,sub)}))).filter(x=>(!filter||x.t.title===filter)&&(!query||(x.t.title+' '+x.sub+' '+x.name).toLowerCase().includes(query)));
+ grid.innerHTML=items.map(({t,sub,name})=>'<article class="atlas-card"><button type="button" data-atlas-topic="'+esc(t.title)+'" data-atlas-sub="'+esc(sub)+'" aria-label="Abrir '+esc(sub)+'"><img src="'+pubchemImageUrl(name,'300x300')+'" alt="Estructura molecular de '+esc(name)+' en PubChem" loading="lazy" onerror="this.closest(\'article\').classList.add(\'image-unavailable\')"><span class="atlas-category">'+esc(t.title)+' · Nivel '+t.level+'</span><h3>'+esc(sub)+'</h3><p>Molécula de referencia: '+esc(name)+'. Abre la lección para relacionar esta estructura con el concepto.</p></button><a href="'+pubchemRecordUrl(name)+'" target="_blank" rel="noopener">Registro PubChem ↗</a></article>').join('');
+ document.getElementById('atlasCount').textContent=items.length+' de 76 subcategorías';
+}
+let microTopicIndex=0,microSubIndex=0,microStep=0;
+function fillMicroSubtopics(){const sel=document.getElementById('microSubtopic'),t=topics[microTopicIndex];sel.innerHTML=t.subs.map((sub,i)=>'<option value="'+i+'">'+esc(sub)+'</option>').join('');microSubIndex=0;microStep=0;renderMicroclass();}
+function microSlides(t,sub){
+ const notes=subtopicNotes[sub]||['Reconoce el patrón molecular y el principio químico que explica sus propiedades.','Compara una estructura real y justifica qué cambia en su conectividad, geometría o reactividad.'];
+ const name=pubchemCompoundFor(t,sub);
+ return [
+ {tag:'01 · CONCEPTO',title:'La idea central',body:notes[0],voice:notes[0]},
+ {tag:'02 · INTERPRETACIÓN',title:'Léelo en la estructura',body:notes[1],voice:notes[1]},
+ {tag:'03 · TRANSFERENCIA',title:'Conecta con una molécula real',body:'Observa '+name+'. Identifica los átomos, enlaces o grupos funcionales relevantes para «'+sub+'» y explica qué evidencia respalda tu interpretación.',voice:'Observa '+name+'. '+notes[0]+' '+notes[1]},
+ {tag:'04 · RETO RÁPIDO',title:'Comprueba lo aprendido',body:'¿Qué principio explica mejor «'+sub+'»?',quiz:true}
+ ];
+}
+function renderMicroclass(){
+ const t=topics[microTopicIndex],sub=t.subs[microSubIndex],slides=microSlides(t,sub),slide=slides[microStep],player=document.getElementById('microPlayer');
+ if(!player)return;
+ const name=pubchemCompoundFor(t,sub),notes=subtopicNotes[sub]||['Relaciona estructura y propiedad.'],neighbor=t.subs[(microSubIndex+1)%t.subs.length],wrong=(subtopicNotes[neighbor]||['Ignorar la estructura molecular.'])[0];
+ const content=microStep===3?'<div class="micro-quiz"><strong>'+esc(slide.body)+'</strong><button data-micro-answer="yes">'+esc(notes[0])+'</button><button data-micro-answer="no">'+esc(wrong)+'</button><button data-micro-answer="no">La fórmula molecular siempre basta para conocer conectividad y reactividad.</button><div class="micro-feedback" id="microFeedback"></div></div>':'<div class="micro-slide"><div><div class="micro-topline">'+slide.tag+' <span>~45–60 s</span></div><h3>'+slide.title+'</h3><p>'+esc(slide.body)+'</p><button type="button" class="primary" id="microSpeak">▶ Escuchar explicación</button></div><div class="micro-visual"><img src="'+pubchemImageUrl(name,'500x500')+'" alt="Estructura de '+esc(name)+' en PubChem" loading="lazy"></div></div>';
+ player.innerHTML='<div class="micro-topline"><span>'+esc(t.title.toUpperCase())+' · '+esc(sub.toUpperCase())+'</span><span>PASO '+(microStep+1)+' / 4</span></div><div class="micro-progress"><span style="width:'+((microStep+1)*25)+'%"></span></div>'+content+'<div class="micro-controls-row"><button type="button" id="microPrev" '+(microStep===0?'disabled':'')+'>← Anterior</button><span class="micro-topline">Microclase breve · nivel universitario</span><button type="button" class="primary" id="microNext">'+(microStep===3?'Volver al inicio ↺':'Siguiente →')+'</button></div>';
+ const speak=document.getElementById('microSpeak');if(speak)speak.addEventListener('click',()=>{if(!('speechSynthesis' in window)){speak.textContent='Voz no disponible';return;}window.speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(slide.voice);u.lang=currentLanguage==='en'?'en-US':'es-MX';u.rate=.94;window.speechSynthesis.speak(u);});
+ document.getElementById('microPrev').addEventListener('click',()=>{microStep=Math.max(0,microStep-1);renderMicroclass();});
+ document.getElementById('microNext').addEventListener('click',()=>{microStep=microStep===3?0:microStep+1;renderMicroclass();});
+ player.querySelectorAll('[data-micro-answer]').forEach(b=>b.addEventListener('click',()=>{const f=document.getElementById('microFeedback');if(b.dataset.microAnswer==='yes'){f.textContent='Correcto. La explicación se apoya en el principio químico y la evidencia molecular.';f.style.color='#176b50';}else{f.textContent='Aún no. Revisa la idea central y compárala con la estructura.';f.style.color='#a45b36';}}));
+}
+function initMicroclasses(){
+ const a=document.getElementById('microTopic'),b=document.getElementById('microSubtopic');if(!a||!b)return;
+ a.innerHTML=topics.map((t,i)=>'<option value="'+i+'">'+esc(t.title)+'</option>').join('');
+ a.addEventListener('change',()=>{microTopicIndex=Number(a.value);fillMicroSubtopics();});
+ b.addEventListener('change',()=>{microSubIndex=Number(b.value);microStep=0;renderMicroclass();});fillMicroSubtopics();
+}
+let workshopAtoms=[],workshopBonds=[],workshopHistory=[],workshopSelected=null,workshopNextId=1;
+const workshopValence={C:4,N:3,O:2,S:2,F:1,Cl:1,Br:1,I:1};
+function workshopSnapshot(){workshopHistory.push(JSON.stringify({atoms:workshopAtoms,bonds:workshopBonds}));if(workshopHistory.length>30)workshopHistory.shift();}
+function drawWorkshop(){
+ const svg=document.getElementById('workshopCanvas');if(!svg)return;
+ const bondMarkup=workshopBonds.map(b=>{const a=workshopAtoms.find(x=>x.id===b.a),c=workshopAtoms.find(x=>x.id===b.b);if(!a||!c)return '';const dx=c.x-a.x,dy=c.y-a.y,len=Math.hypot(dx,dy)||1,ox=-dy/len*4,oy=dx/len*4;return Array.from({length:b.order},(_,i)=>{const off=(i-(b.order-1)/2)*7;return '<line class="workshop-bond" x1="'+(a.x+ox*off/4)+'" y1="'+(a.y+oy*off/4)+'" x2="'+(c.x+ox*off/4)+'" y2="'+(c.y+oy*off/4)+'"/>';}).join('');}).join('');
+ const atomMarkup=workshopAtoms.map(a=>'<g data-atom-id="'+a.id+'"><circle class="workshop-atom '+(workshopSelected===a.id?'selected':'')+'" cx="'+a.x+'" cy="'+a.y+'" r="19"/><text class="workshop-atom-label" x="'+a.x+'" y="'+a.y+'">'+a.el+'</text></g>').join('');
+ svg.innerHTML=bondMarkup+atomMarkup+(workshopAtoms.length?'':'<text x="310" y="175" text-anchor="middle" class="workshop-empty">Pulsa aquí para añadir el primer átomo</text><text x="310" y="202" text-anchor="middle" class="workshop-empty-small">Luego selecciona dos átomos para crear un enlace</text>');
+ updateWorkshopFormula();
+}
+function updateWorkshopFormula(){
+ const counts={};workshopAtoms.forEach(a=>counts[a.el]=(counts[a.el]||0)+1);
+ const used={};workshopAtoms.forEach(a=>used[a.id]=0);workshopBonds.forEach(b=>{used[b.a]+=b.order;used[b.b]+=b.order;});
+ const invalid=[];let h=0;workshopAtoms.forEach(a=>{const v=workshopValence[a.el]||0;if(used[a.id]>v)invalid.push(a.el+' supera valencia '+v);h+=Math.max(0,v-used[a.id]);});
+ if(h)counts.H=h;const order=['C','H',...Object.keys(counts).filter(x=>x!=='C'&&x!=='H').sort()];
+ document.getElementById('workshopFormula').textContent=order.filter(x=>counts[x]).map(x=>x+(counts[x]>1?counts[x]:'')).join('')||'Sin estructura';
+ document.getElementById('workshopStatus').textContent=invalid.length?'Revisa valencias: '+invalid.join('; '):workshopAtoms.length?'Valencias neutras compatibles en el modelo simplificado. Hidrógenos calculados como implícitos.':'Añade átomos al lienzo para empezar.';
+}
+function initWorkshop(){
+ const svg=document.getElementById('workshopCanvas');if(!svg)return;
+ svg.addEventListener('click',e=>{
+  const group=e.target.closest('[data-atom-id]');
+  if(group){const id=Number(group.dataset.atomId);if(workshopSelected===null){workshopSelected=id;drawWorkshop();return;}if(workshopSelected===id){workshopSelected=null;drawWorkshop();return;}if(workshopBonds.some(b=>(b.a===workshopSelected&&b.b===id)||(b.a===id&&b.b===workshopSelected))){document.getElementById('workshopStatus').textContent='Esos átomos ya están conectados.';workshopSelected=null;drawWorkshop();return;}workshopSnapshot();workshopBonds.push({a:workshopSelected,b:id,order:Number(document.getElementById('workshopBond').value)});workshopSelected=null;drawWorkshop();return;}
+  const p=svg.createSVGPoint();p.x=e.clientX;p.y=e.clientY;const ctm=svg.getScreenCTM();if(!ctm)return;const pt=p.matrixTransform(ctm.inverse());if(pt.x<25||pt.x>595||pt.y<25||pt.y>335)return;workshopSnapshot();workshopAtoms.push({id:workshopNextId++,el:document.getElementById('workshopElement').value,x:Math.round(pt.x),y:Math.round(pt.y)});workshopSelected=null;drawWorkshop();
+ });
+ document.getElementById('workshopUndo').addEventListener('click',()=>{const prev=workshopHistory.pop();if(prev){const st=JSON.parse(prev);workshopAtoms=st.atoms;workshopBonds=st.bonds;workshopSelected=null;drawWorkshop();}});
+ document.getElementById('workshopClear').addEventListener('click',()=>{workshopSnapshot();workshopAtoms=[];workshopBonds=[];workshopSelected=null;drawWorkshop();});
+ document.getElementById('workshopValidate').addEventListener('click',()=>{updateWorkshopFormula();const el=document.getElementById('workshopStatus');if(!workshopAtoms.length)el.textContent='Dibuja una estructura antes de comprobarla.';else if(!el.textContent.startsWith('Revisa'))el.textContent+=' · Verifica cargas, conectividad y geometría con tu lección.';});
+ document.getElementById('workshopEthanol').addEventListener('click',()=>{workshopSnapshot();workshopAtoms=[{id:1,el:'C',x:170,y:180},{id:2,el:'C',x:300,y:180},{id:3,el:'O',x:430,y:180}];workshopBonds=[{a:1,b:2,order:1},{a:2,b:3,order:1}];workshopNextId=4;workshopSelected=null;drawWorkshop();});
+ drawWorkshop();
+}
+
+applyStaticLanguage();render();renderAtlas();initMicroclasses();initWorkshop();if(activeTopic){const t=topics.find(x=>x.title===activeTopic.title);renderTopic(t);}}));
 
 function render(){const q=search.value.toLowerCase();const found=topics.filter(t=>(level===0||(level===1?t.level<=2:t.level>=3))&&(t.title+" "+t.desc+" "+t.subs.join(" ")).toLowerCase().includes(q));catalog.innerHTML=found.length?found.map(t=>{const v=topicData(t);return `<article class="card"><div class="card-top"><div class="card-icon">${t.icon}</div><img class="card-molecule-thumb" src="${pubchemImageUrl(pubchemCategoryCompounds[t.title]||'benzene','300x300')}" alt="Estructura molecular de ${esc(pubchemCategoryCompounds[t.title]||'benzene')} desde PubChem" loading="lazy" onerror="this.classList.add('image-unavailable')"><span class="difficulty">${dumbbells(t.level)}</span></div><h3>${v.title}</h3><p>${v.desc}</p><div class="card-bottom"><span class="subcount">${v.subs.length} ${currentLanguage==='en'?'SUBTOPICS':'SUBTEMAS'} · ${currentLanguage==='en'?'LEVEL':'NIVEL'} ${t.level}</span><button class="open-card" data-title="${t.title}">${currentLanguage==='en'?'Explore ↗':'Explorar ↗'}</button></div></article>`;}).join(""):`<div class="empty">${tr('No encontramos temas con esa búsqueda. Prueba con otro concepto.')}</div>`;}
 
