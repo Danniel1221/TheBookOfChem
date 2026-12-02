@@ -197,6 +197,18 @@ body{background-color:#f5f3e9;background-image:radial-gradient(rgba(40,95,75,.11
 @media(max-width:720px){.materials-grid{grid-template-columns:1fr}.material-card{grid-template-columns:105px 1fr}.material-card img{width:105px;height:125px}.pubchem-gallery{grid-template-columns:1fr}.pubchem-gallery .pubchem-figure img{height:180px}}
 @media(max-width:560px){.hero-pubchem-image{height:205px;width:72%}.card-molecule-thumb{width:52px;height:48px}.material-card{grid-template-columns:1fr}.material-card img{width:100%;height:135px}.materials-intro{font-size:14px}}
 
+
+/* Ilustraciones moleculares integradas: PNG 2D de PubChem, sin recuadro blanco visible */
+.pubchem-figure{background:rgba(255,255,255,.12);border:1px solid rgba(40,95,75,.10);box-shadow:0 8px 24px rgba(28,57,45,.035);padding:14px 16px}
+.pubchem-figure img,.pubchem-gallery .pubchem-figure img,.category-pubchem-preview .pubchem-figure img{background:transparent!important;mix-blend-mode:multiply;object-fit:contain;border-radius:0;padding:0;max-width:100%}
+.card-molecule-thumb{background:transparent!important;mix-blend-mode:multiply;border:0;padding:0;border-radius:0}
+.hero-pubchem-image{background:transparent!important;mix-blend-mode:multiply;border:0;box-shadow:none;padding:10px}
+.material-card{background:rgba(255,255,255,.48)}
+.material-card img{background:transparent!important;mix-blend-mode:multiply;border-radius:0;object-fit:contain;padding:8px}
+.category-pubchem-preview .pubchem-figure{background:linear-gradient(135deg,rgba(220,233,216,.34),rgba(238,229,212,.34));}
+.pubchem-figure figcaption{max-width:100%}
+@media(prefers-reduced-transparency:reduce){.pubchem-figure img,.card-molecule-thumb,.hero-pubchem-image,.material-card img{mix-blend-mode:normal}}
+
 </style>
 </head>
 <body>
