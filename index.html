@@ -593,7 +593,7 @@ function applyStaticLanguage(){
  const tip=document.querySelectorAll('.difficulty-tip');if(tip.length&&currentLanguage==='en'){tip[0].innerHTML='<strong>Prerequisites by level:</strong> Level 1: symbols, periodic table, valence, covalent bonds and octet rule. Level 2: Level 1 mastery and structural reading. Level 3: structure, nomenclature, geometry and polarity. Level 4: Levels 1–3, Lewis structures, resonance and acid–base chemistry. Level 5: integrated mastery of structure, stereochemistry and mechanisms.';tip[1].innerHTML='<strong>Recommended path:</strong> Start at Level 1. Practice until you can explain the concept without notes, then move on when you can solve new exercises. Return to any level whenever needed.';}else if(tip.length){tip[0].innerHTML='<strong>Prerrequisitos por nivel:</strong> Nivel 1: símbolos, tabla periódica, valencia, enlace covalente y octeto. Nivel 2: dominar el nivel 1 y leer estructuras. Nivel 3: estructura, nomenclatura, geometría y polaridad. Nivel 4: niveles 1–3, Lewis, resonancia y ácido–base. Nivel 5: dominio integrado de estructura, estereoquímica y mecanismos.';tip[1].innerHTML='<strong>Ruta recomendada:</strong> comienza por nivel 1, practica hasta explicar el concepto sin consultar la ficha y avanza cuando puedas resolver ejercicios nuevos. Puedes volver a cualquier nivel cuando lo necesites.';}
  const close=document.getElementById('close');if(close)close.setAttribute('aria-label',currentLanguage==='en'?'Close':'Cerrar');
 }
-document.querySelectorAll('[data-lang]').forEach(b=>b.addEventListener('click',()=>{currentLanguage=b.dataset.lang;
+document.querySelectorAll('[data-lang]').forEach(b=>b.addEventListener('click',()=>{currentLanguage=b.dataset.lang;applyStaticLanguage();render();}));
 // Atlas, microclases y taller molecular
 
 const experimentBlueprints=[
@@ -679,7 +679,7 @@ function initMicroclasses(){
  a.addEventListener('change',()=>{microTopicIndex=Number(a.value);fillMicroSubtopics();});
  b.addEventListener('change',()=>{microSubIndex=Number(b.value);microStep=0;renderMicroclass();});fillMicroSubtopics();
 }
-applyStaticLanguage();render();initMoleculeViewer();renderAtlas();initMicroclasses();renderExperiments();document.getElementById('experimentCategory')?.addEventListener('change',renderExperiments);document.getElementById('experimentSearch')?.addEventListener('input',renderExperiments);document.getElementById('experimentGrid')?.addEventListener('click',e=>{const b=e.target.closest('[data-exp-open]');if(!b)return;const t=topics.find(x=>x.title===b.dataset.expTopic),i=t?t.subs.indexOf(b.dataset.expSub):-1;if(!t||i<0)return;activeTopic=t;renderSubtopic(t,t.subs[i],i);modal.classList.add('show');});if(activeTopic){const t=topics.find(x=>x.title===activeTopic.title);renderTopic(t);}}));
+
 
 
 let molecule3dViewer=null,molecule3dSpinning=true;
@@ -976,6 +976,18 @@ modalBody.addEventListener('click',e=>{
  const answer=e.target.closest('[data-answer]');if(answer){const box=answer.closest('[data-quiz]');const feedback=box.querySelector('.lesson-feedback');if(answer.dataset.answer==='correct'){feedback.textContent='Correcto. La interpretación química comienza con la estructura y la evidencia.';feedback.style.color='#176b50';}else{feedback.textContent='Vuelve a intentarlo: observa primero los átomos, enlaces y especies presentes.';feedback.style.color='#a45b36';}return;}const back=e.target.closest('[data-back-topic]');if(back){renderTopic(activeTopic);return;}const choice=e.target.closest('[data-sub-index]');if(choice&&activeTopic){const i=Number(choice.dataset.subIndex);renderSubtopic(activeTopic,activeTopic.subs[i],i);}});
 
 document.getElementById('close').onclick=()=>document.getElementById('modal').classList.remove('show');document.getElementById('modal').addEventListener('click',e=>{if(e.target.id==='modal')e.currentTarget.classList.remove('show')});document.addEventListener('keydown',e=>{if(e.key==='Escape')document.getElementById('modal').classList.remove('show')});search.addEventListener('input',render);document.querySelectorAll('.filter').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.filter').forEach(x=>x.classList.remove('active'));b.classList.add('active');level=Number(b.dataset.level);render()}));applyStaticLanguage();render();
+initMoleculeViewer();
+renderAtlas();
+initMicroclasses();
+renderExperiments();
+document.getElementById('experimentCategory')?.addEventListener('change',renderExperiments);
+document.getElementById('experimentSearch')?.addEventListener('input',renderExperiments);
+document.getElementById('experimentGrid')?.addEventListener('click',e=>{
+ const b=e.target.closest('[data-exp-open]');if(!b)return;
+ const t=topics.find(x=>x.title===b.dataset.expTopic),i=t?t.subs.indexOf(b.dataset.expSub):-1;
+ if(!t||i<0)return;
+ activeTopic=t;renderSubtopic(t,t.subs[i],i);modal.classList.add('show');
+});
 </script>
 <button type="button" class="back-to-top" id="backToTop" aria-label="Volver al inicio de la página" title="Volver al inicio"><span class="back-to-top-arrow" aria-hidden="true">↑</span><span class="back-to-top-label">Volver arriba</span></button>
 <script>
